@@ -41,7 +41,12 @@ export function Recipes() {
           <Grid container spacing={2.5}>
             {
               meals.map((meal) => (
-                <RecipeCard name={meal.mealName} image={meal.mealThumbnailUrl} cuisine={meal.country}></RecipeCard>
+                <RecipeCard
+                  key={meal.mealId}
+                  id={meal.mealId}
+                  name={meal.mealName}
+                  image={meal.mealThumbnailUrl}
+                  cuisine={meal.country}></RecipeCard>
               ))
             }
           </Grid>
