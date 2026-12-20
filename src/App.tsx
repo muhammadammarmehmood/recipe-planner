@@ -1,7 +1,8 @@
+import { RouterProvider } from 'react-router-dom';
 import './App.css'
-import { Home } from './components/Home';
 import CuisineOnboarding from './components/UserCuisinePreference/CuisineOnBoarding';
 import { useCuisinePreference } from './components/UserCuisinePreference/UserCuisinePreference';
+import { router } from './route';
 
 function App() {
   const { preference, savePreference } = useCuisinePreference();
@@ -9,11 +10,7 @@ function App() {
     return <CuisineOnboarding onSelect={savePreference}></CuisineOnboarding>
   }
 
-    return (
-      <>
-        <Home></Home>
-      </>
-    )
+  return <RouterProvider router={router} />;
 }
 
 export default App
