@@ -17,6 +17,7 @@ export function RecipeDetail() {
     useEffect(() => {
         let isMounted = true;
         const loadData = async () => {
+            if(!id) return;
             const recipeDetail = await getMealDetail(id);
             try {
                 if (isMounted) {
