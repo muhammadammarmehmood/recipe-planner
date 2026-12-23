@@ -2,7 +2,7 @@ import { Box, Grid, Typography } from "@mui/material";
 import { RecipeCard } from "./RecipeCard";
 import { useEffect, useState } from "react";
 import type { Meals } from "../../DTO/Response/MealsResponse";
-import { getRecipesByArea } from "./recipes.services";
+import { getRecipesByArea } from "../../services/recipe-service";
 import { useCuisinePreference } from "../UserCuisinePreference/UserCuisinePreference";
 import { useFavourites } from "./favouriteReducer";
 

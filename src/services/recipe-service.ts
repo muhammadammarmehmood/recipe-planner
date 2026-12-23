@@ -1,6 +1,6 @@
-import { fetchMealDetail, getRecipesDataByArea } from "../../api/recipes.api";
-import type { Ingredient, MealDetail, RawMealDetail } from "../../DTO/Response/MealDetailResponse";
-import type { Meals, RawMealSummary } from "../../DTO/Response/MealsResponse"
+import { fetchMealDetail, getRecipesDataByArea } from "../api/recipe-client";
+import type { Ingredient, MealDetail, RawMealDetail } from "../DTO/Response/MealDetailResponse";
+import type { Meals, RawMealSummary } from "../DTO/Response/MealsResponse"
 
 
 const transformMeal = (meal: RawMealSummary): Meals => ({
