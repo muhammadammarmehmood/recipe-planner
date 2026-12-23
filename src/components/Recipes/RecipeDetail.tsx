@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getMealDetail } from "./recipes.services";
+import { getMealDetail } from "../../services/recipe-service";
 import { useNavigate, useParams } from "react-router-dom";
 import { Box, Button, Card, CardContent, Chip, Container, Divider, Grid, Stack, Typography } from "@mui/material";
 import type { MealDetail } from "../../DTO/Response/MealDetailResponse";

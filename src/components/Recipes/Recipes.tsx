@@ -1,9 +1,10 @@
 import { Box, Grid, Typography } from "@mui/material";
-import { RecipeCard, type RecipeCardProps } from "./RecipeCard";
+import { RecipeCard } from "./RecipeCard";
 import { useEffect, useState } from "react";
 import type { Meals } from "../../DTO/Response/MealsResponse";
-import { getRecipesByArea } from "./recipes.services";
+import { getRecipesByArea } from "../../services/recipe-service";
 import { useCuisinePreference } from "../UserCuisinePreference/UserCuisinePreference";
+import { useFavourites } from "./favouriteReducer";
 
 export function Recipes() {
 
@@ -11,6 +12,7 @@ export function Recipes() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const { preference } = useCuisinePreference();
 
+  const { toggleFavorite, isFavorite } = useFavourites();
 
   useEffect(() => {
     let isMounted = true;
@@ -43,10 +45,10 @@ export function Recipes() {
               meals.map((meal) => (
                 <RecipeCard
                   key={meal.mealId}
-                  id={meal.mealId}
-                  name={meal.mealName}
-                  image={meal.mealThumbnailUrl}
-                  cuisine={meal.country}></RecipeCard>
+                  meal={meal}
+                  isFavourited={isFavorite(meal.mealId)}
+                  onToggleFavourite={()=> toggleFavorite(meal)}
+                 ></RecipeCard>
               ))
             }
           </Grid>
