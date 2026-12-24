@@ -17,3 +17,10 @@ export interface Meals {
     mealThumbnailUrl : string;
     country: string;
 }
+
+export const transformMeal = (meal: RawMealSummary): Meals => ({
+  mealId: meal.idMeal,
+  mealName: meal.strMeal,
+  mealThumbnailUrl: meal.strMealThumb,
+  country: meal.strCountry
+});
